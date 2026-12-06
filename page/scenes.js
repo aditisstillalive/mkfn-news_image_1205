@@ -57,7 +57,7 @@ window.SCENES = {
     ART.sky(ctx, b, '#101828', '#1c2a44');
     ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
     for (let y = b.y + 14; y < b.y + b.h; y += 16) { ctx.beginPath(); ctx.moveTo(b.x, y); ctx.lineTo(b.x + b.w, y); ctx.stroke(); }
-    const x0 = b.x + 40, x1 = b.x + b.w * 0.62, yTop = b.y + 24, yBot = b.y + b.h - 22;
+    const x0 = b.x + 44, x1 = b.x + b.w * 0.56, yTop = b.y + 26, yBot = b.y + b.h - 26;
     const r = ART.rng(21);
     ctx.strokeStyle = '#ff5a5f'; ctx.lineWidth = 2.5; ctx.beginPath();
     const n = 30;
@@ -69,9 +69,9 @@ window.SCENES = {
     ctx.stroke();
     ctx.fillStyle = '#ff5a5f'; ctx.beginPath(); ctx.arc(x1, yBot, 4, 0, 7); ctx.fill();
     ART.label(s.fig.fromLabel, x0 - 2, yTop - 15, 50, b, { size: 10, weight: 700, color: '#c9d3e2', id: 'sc3a' });
-    ART.label(`${s.fig.toLabel} LOW`, x1 - 120, yBot + 4, 116, b, { size: 11, weight: 800, color: '#ff8a8e', align: 'right', id: 'sc3b' });
-    // the coin
-    const cx = b.x + b.w * 0.8, cy = b.y + b.h * 0.58, cr = 30;
+    ART.label(`SAT LOW ${s.fig.toLabel}`, x1 - 134, yBot + 6, 128, b, { size: 11, weight: 800, color: '#ff8a8e', align: 'right', id: 'sc3b' });
+    // the coin, below the tag
+    const cr = Math.min(30, b.h * 0.3), cx = b.x + b.w * 0.84, cy = b.y + b.h - cr - 8;
     ctx.fillStyle = '#f2a900'; ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 7); ctx.fill();
     ctx.strokeStyle = '#c98a00'; ctx.lineWidth = 3; ctx.stroke();
     ctx.font = INK.font(34, { weight: 800 }); ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('₿', cx, cy + 12); ctx.textAlign = 'left';
@@ -79,28 +79,33 @@ window.SCENES = {
     ctx.strokeStyle = '#101828'; ctx.lineWidth = 2.2; ctx.beginPath();
     ctx.moveTo(cx - 6, cy - cr); ctx.lineTo(cx + 2, cy - 12); ctx.lineTo(cx - 5, cy); ctx.lineTo(cx + 6, cy + 12); ctx.lineTo(cx, cy + cr); ctx.stroke();
     // an open padlock beside it: the "broken encryption" fear
-    const px = b.x + b.w * 0.66, py = b.y + 30;
-    ctx.strokeStyle = '#9fb2c9'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px + 8, py - 2, 7, Math.PI, Math.PI * 1.95); ctx.stroke();
+    const px = b.x + b.w * 0.64, py = b.y + b.h - 44;
+    ctx.strokeStyle = '#9fb2c9'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(px + 2, py - 3, 7, Math.PI, Math.PI * 1.9); ctx.stroke();
     ctx.fillStyle = '#9fb2c9'; ctx.fillRect(px - 2, py, 20, 15);
     ctx.fillStyle = '#101828'; ctx.fillRect(px + 7, py + 5, 2.5, 6);
-    ART.label('AI', px + 24, py + 2, 20, b, { size: 11, weight: 800, color: '#9fb2c9', id: 'sc3c' });
+    ART.label('AI vs LOCKS', px - 14, py + 19, 60, b, { size: 9.5, weight: 800, color: '#9fb2c9', id: 'sc3c' });
   },
 
   // 4 · Reko Diq: desert hills, a mine headframe and plant, smoke over the camp
   mine(ctx, b) {
     ART.sky(ctx, b, '#e9c89a', '#f6e4c8');
-    const base = b.y + b.h - 14;
-    ctx.fillStyle = '#c99c62';
-    ctx.beginPath(); ctx.moveTo(b.x, base); ctx.lineTo(b.x + b.w * 0.25, b.y + 26); ctx.lineTo(b.x + b.w * 0.45, base - 10); ctx.lineTo(b.x + b.w * 0.75, b.y + 34); ctx.lineTo(b.x + b.w, base); ctx.fill();
+    const base = b.y + b.h - 8;
+    ctx.fillStyle = '#d2a86f';
+    ctx.beginPath(); ctx.moveTo(b.x, base); ctx.lineTo(b.x + b.w * 0.2, base - b.h * 0.45); ctx.lineTo(b.x + b.w * 0.42, base - 6); ctx.lineTo(b.x + b.w * 0.7, base - b.h * 0.5); ctx.lineTo(b.x + b.w, base); ctx.fill();
     ART.ground(ctx, b, base, '#b88a54');
+    // terraced open pit at the right
+    ctx.fillStyle = '#a77a46';
+    for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.ellipse(b.x + b.w * 0.8, base + 2, 34 - i * 9, 7 - i * 2, 0, Math.PI, 0); ctx.fill(); ctx.fillStyle = i ? '#8f6537' : '#9a6e3e'; }
     // headframe
-    const hx = b.x + b.w * 0.62;
-    ctx.strokeStyle = '#3a3a40'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(hx - 14, base); ctx.lineTo(hx, base - 40); ctx.lineTo(hx + 14, base); ctx.moveTo(hx - 8, base - 20); ctx.lineTo(hx + 8, base - 20); ctx.stroke();
-    ctx.beginPath(); ctx.arc(hx, base - 40, 5, 0, 7); ctx.stroke();
-    ctx.fillStyle = '#e8e2d4'; ctx.fillRect(b.x + b.w * 0.2, base - 14, 34, 14); ctx.fillRect(b.x + b.w * 0.36, base - 10, 22, 10);
-    ART.smoke(ctx, b.x + b.w * 0.3, base - 20, 8, '#4d4a46', 12);
-    ART.fire(ctx, b.x + b.w * 0.3, base - 12, 6);
+    const hx = b.x + b.w * 0.56, hh = b.h * 0.62;
+    ctx.strokeStyle = '#3a3a40'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.moveTo(hx - 10, base); ctx.lineTo(hx, base - hh); ctx.lineTo(hx + 10, base); ctx.moveTo(hx - 6, base - hh / 2); ctx.lineTo(hx + 6, base - hh / 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(hx, base - hh, 3.5, 0, 7); ctx.stroke();
+    // camp buildings, one burning
+    ctx.fillStyle = '#eee8da'; ctx.fillRect(b.x + b.w * 0.24, base - 12, 28, 12); ctx.fillRect(b.x + b.w * 0.38, base - 9, 18, 9);
+    ctx.fillStyle = '#7d8590'; ctx.fillRect(b.x + b.w * 0.24, base - 14, 28, 2.5);
+    ART.smoke(ctx, b.x + b.w * 0.3, base - 18, 6, '#4d4a46', 12);
+    ART.fire(ctx, b.x + b.w * 0.3, base - 11, 5);
   },
 
   // 5 · Saudi–Yemen: a port pier hit, coalition jets heading south
@@ -117,29 +122,32 @@ window.SCENES = {
       ctx.beginPath(); ctx.moveTo(x + s, y); ctx.lineTo(x - s * 0.6, y - s * 0.12); ctx.lineTo(x - s * 0.2, y - s * 0.6); ctx.lineTo(x - s * 0.35, y - s * 0.1);
       ctx.lineTo(x - s, y - s * 0.3); ctx.lineTo(x - s * 0.9, y); ctx.lineTo(x - s, y + s * 0.3); ctx.lineTo(x - s * 0.35, y + s * 0.1); ctx.lineTo(x - s * 0.2, y + s * 0.6); ctx.lineTo(x - s * 0.6, y + s * 0.12); ctx.closePath(); ctx.fill();
     };
-    jet(b.x + b.w * 0.72, b.y + 22, 14); jet(b.x + b.w * 0.88, b.y + 36, 11);
-    ART.missile(ctx, b.x + b.w * 0.25, b.y + 22, 0.9, 12, 34);
+    jet(b.x + b.w * 0.66, b.y + b.h * 0.5, 13); jet(b.x + b.w * 0.86, b.y + b.h * 0.66, 10);
+    ART.missile(ctx, b.x + b.w * 0.42, b.y + b.h * 0.3, 0.9, 12, 34);
   },
 
   // 6 · Fort Hood: base gate and flag; a calendar jump from 1961 to 2026
   fortHood(ctx, b) {
     ART.sky(ctx, b, '#c9d6e3', '#eef2f6');
-    const base = b.y + b.h - 10;
+    const base = b.y + b.h - 6;
     ART.ground(ctx, b, base, '#9aa57a');
-    ctx.fillStyle = '#7a6a55'; ctx.fillRect(b.x + 30, base - 26, 70, 26);
-    ctx.fillStyle = '#5c4f3f'; ctx.fillRect(b.x + 30, base - 30, 70, 5);
-    ctx.fillStyle = '#e8e2d4'; ctx.fillRect(b.x + 54, base - 18, 22, 18);
-    ART.flag(ctx, b.x + 110, b.y + 10, 30, 18, ['#b22234', '#fff', '#b22234', '#fff', '#b22234', '#fff', '#b22234']);
-    ctx.fillStyle = '#3c3b6e'; ctx.fillRect(b.x + 110, b.y + 10, 12, 10);
-    // 1961 → 2026 tiles
+    // the base gate: two pillars and a sign bar
+    const gx = b.x + 34;
+    ctx.fillStyle = '#7a6a55'; ctx.fillRect(gx, base - 30, 8, 30); ctx.fillRect(gx + 58, base - 30, 8, 30);
+    ctx.fillStyle = '#5c4f3f'; ctx.fillRect(gx - 2, base - 34, 70, 7);
+    ctx.fillStyle = '#c9c1ad'; ctx.fillRect(gx + 8, base - 6, 50, 3);
+    ART.flag(ctx, gx + 80, base - 38, 26, 15, ['#b22234', '#fff', '#b22234', '#fff', '#b22234', '#fff', '#b22234']);
+    ctx.fillStyle = '#3c3b6e'; ctx.fillRect(gx + 80, base - 38, 11, 8);
+    // 1961 → 2026 calendar tiles, kept below the tag
     const tile = (x, t, col) => {
-      ctx.fillStyle = '#fff'; ctx.fillRect(x, b.y + 22, 30, 28); ctx.fillStyle = col; ctx.fillRect(x, b.y + 22, 30, 7);
-      ctx.strokeStyle = '#9aa1aa'; ctx.strokeRect(x + 0.5, b.y + 22.5, 29, 27);
-      INK.line(t, x, b.y + 32, 30, { size: 10.5, weight: 800, color: '#1b2533', align: 'center', id: 'sc6' + t });
+      const ty = base - 26;
+      ctx.fillStyle = '#fff'; ctx.fillRect(x, ty, 30, 24); ctx.fillStyle = col; ctx.fillRect(x, ty, 30, 6);
+      ctx.strokeStyle = '#9aa1aa'; ctx.strokeRect(x + 0.5, ty + 0.5, 29, 23);
+      INK.line(t, x, ty + 9, 30, { size: 10.5, weight: 800, color: '#1b2533', align: 'center', id: 'sc6' + t });
     };
-    tile(b.x + b.w - 84, '1961', '#888');
-    tile(b.x + b.w - 38, '2026', '#c0262d');
-    ctx.strokeStyle = '#1b2533'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(b.x + b.w - 52, b.y + 36); ctx.lineTo(b.x + b.w - 41, b.y + 36); ctx.stroke();
+    tile(b.x + b.w - 78, '1961', '#888');
+    tile(b.x + b.w - 36, '2026', '#c0262d');
+    ctx.strokeStyle = '#1b2533'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(b.x + b.w - 46, base - 13); ctx.lineTo(b.x + b.w - 38, base - 13); ctx.stroke();
   },
 
   // 7 · The Gambia: the marble ballot — drums painted in candidates' colours and a hand dropping a marble
@@ -180,14 +188,28 @@ window.SCENES = {
   // 9 · MI6 chief at the Doha Forum: a lectern and a huge casualty figure
   spyChief(ctx, b, s) {
     ART.sky(ctx, b, '#1d2b45', '#2c4064');
-    ctx.fillStyle = '#16213a'; ctx.fillRect(b.x, b.y + b.h - 18, b.w, 18);
-    ctx.fillStyle = '#c9a54b'; ctx.fillRect(b.x + 30, b.y + b.h - 36, 26, 22);
-    ART.person(ctx, b.x + 43, b.y + b.h - 34, 14, '#2a2f3a', '#e0b896');
-    ctx.fillStyle = '#c9a54b'; ctx.fillRect(b.x + 28, b.y + b.h - 36, 30, 3);
-    ART.flag(ctx, b.x + 70, b.y + 14, 22, 14, ['#012169', '#012169'], true);
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(b.x + 70, b.y + 14); ctx.lineTo(b.x + 92, b.y + 28); ctx.moveTo(b.x + 92, b.y + 14); ctx.lineTo(b.x + 70, b.y + 28); ctx.stroke();
-    ctx.strokeStyle = '#c8102e'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(b.x + 81, b.y + 14); ctx.lineTo(b.x + 81, b.y + 28); ctx.moveTo(b.x + 70, b.y + 21); ctx.lineTo(b.x + 92, b.y + 21); ctx.stroke();
-    ART.label('UK ESTIMATE', b.x + 100, b.y + b.h - 15, b.w - 108, b, { size: 9.5, weight: 800, color: '#c9d3e2', id: 'sc9' });
+    // stage floor, a speaker behind a lectern, a screen of tally marks, the UK flag
+    const base = b.y + b.h - 6;
+    ctx.fillStyle = '#16213a'; ctx.fillRect(b.x, base, b.w, 6);
+    const lx = b.x + 48;
+    ART.person(ctx, lx, base - 14, 15, '#2a2f3a', '#e0b896');
+    ctx.fillStyle = '#c9a54b';
+    ctx.beginPath(); ctx.moveTo(lx - 12, base - 20); ctx.lineTo(lx + 12, base - 20); ctx.lineTo(lx + 9, base); ctx.lineTo(lx - 9, base); ctx.fill();
+    const fx = b.x + 74, fy = base - 34;
+    ctx.fillStyle = '#012169'; ctx.fillRect(fx, fy, 24, 15);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + 24, fy + 15); ctx.moveTo(fx + 24, fy); ctx.lineTo(fx, fy + 15); ctx.stroke();
+    ctx.strokeStyle = '#c8102e'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + 24, fy + 15); ctx.moveTo(fx + 24, fy); ctx.lineTo(fx, fy + 15); ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(fx + 12, fy); ctx.lineTo(fx + 12, fy + 15); ctx.moveTo(fx, fy + 7.5); ctx.lineTo(fx + 24, fy + 7.5); ctx.stroke();
+    ctx.strokeStyle = '#c8102e'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.fillStyle = '#555'; ctx.fillRect(fx - 1.5, fy, 1.5, 34);
+    // tally marks: rows of grey strokes stand for the toll (no figure beyond the sourced 600,000+)
+    ctx.strokeStyle = '#7f8ca3'; ctx.lineWidth = 1.2;
+    for (let r = 0; r < 2; r++) for (let g = 0; g < 3; g++) {
+      const x0 = b.x + 110 + g * 26, y = base - 38 + r * 10;
+      for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(x0 + i * 5, y); ctx.lineTo(x0 + i * 5, y + 7); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(x0 - 2, y + 6); ctx.lineTo(x0 + 17, y + 1); ctx.stroke();
+    }
+    ART.label('UK ESTIMATE', b.x + b.w - 70, base - 12, 64, b, { size: 8.5, weight: 800, color: '#c9d3e2', align: 'right', id: 'sc9' });
   },
 
   // 10 · Zaporizhzhia: reactor domes, a pylon and a line coming back live

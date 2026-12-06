@@ -117,7 +117,7 @@
     ctx.fillStyle = C.card; ctx.fillRect(x, y, w, h);
     ctx.strokeStyle = C.rule; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
     ctx.fillStyle = reg.col; ctx.fillRect(x, y, w, 3);
-    const sh = big ? 82 : 50;
+    const sh = big ? 104 : 50;
     // the scene keeps out of the tag (top right) and the number disc (top left): it gets those corners as no-text zones
     const tagH = big ? 20 : 16;
     const tagW = INK.width(s.tag, big ? 12 : 10, { weight: 800 }) + (big ? 16 : 12);
@@ -139,10 +139,6 @@
     cy += INK.block(s.head, px, cy, pw, 2, { size: big ? 21 : 14, min: big ? 18.5 : 12.5, weight: 800, family: INK.serif, color: C.ink, lh: 1.06, id: id + ':head' }).h + (big ? 6 : 3);
     const footY = y + h - (big ? 20 : 18);
     cy += INK.block(s.sub, px, cy, pw, big ? 2 : 3, { size: big ? 12.5 : 10, min: big ? 11.5 : 9, color: '#2c3440', lh: 1.17, id: id + ':sub' }).h + 5;
-    if (big && s.why) {
-      INK.line('WHY IT MATTERS', px, cy + 1, 100, { size: 9, weight: 800, color: C.red, id: id + ':whyk' });
-      INK.block(s.why, px + 86, cy, pw - 86, 2, { size: 11, min: 10, family: INK.narrow, color: '#2c3440', lh: 1.16, id: id + ':why' });
-    }
     // footer: sources at the left, the confidence badge at the right; the sources get only the room left of the badge
     ctx.strokeStyle = '#e3ddcf'; ctx.beginPath(); ctx.moveTo(px, footY - 3); ctx.lineTo(px + pw, footY - 3); ctx.stroke();
     const bw = badge(s.conf, x + w - (big ? 8 : 5), footY, id);

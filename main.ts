@@ -9,6 +9,7 @@
 
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { inflateSync } from 'node:zlib';
 
 const LIMITS = { maxBytes: 1_048_576, maxWidth: 1024, maxHeight: 1024 };
 
@@ -18,16 +19,20 @@ writeFileSync(join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'), pn
 if (problems.length) for (const p of problems) console.error('main.ts: entry.png ' + p);
 else console.log(`main.ts: wrote entry.png (${png.length} bytes, whole PNG within the gate's limits)`);
 
-/** Every way `b` falls short of a whole PNG within LIMITS: signature, chunk CRCs, IHDR size, IDAT present, IEND last. */
+/**
+ * Every way `b` falls short of a whole PNG within LIMITS: signature, chunk CRCs, IHDR size, IEND last, and image data
+ * that inflates to exactly the bytes its header describes (the gate's "the image data its header describes").
+ */
 function checkPng(b: Buffer): string[] {
   const out: string[] = [];
   if (b.length > LIMITS.maxBytes) out.push(`is ${b.length} bytes (max ${LIMITS.maxBytes})`);
   const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
   if (b.length < 8 || !sig.every((v, i) => b[i] === v)) return [...out, 'has no PNG signature'];
   let at = 8;
-  let sawIdat = false;
   let ended = false;
   let first = true;
+  let header: { w: number; h: number; depth: number; colour: number; interlace: number } | null = null;
+  const idat: Buffer[] = [];
   while (at < b.length) {
     if (at + 12 > b.length) { out.push(`has a truncated chunk at byte ${at}`); break; }
     const len = b.readUInt32BE(at);
@@ -40,15 +45,30 @@ function checkPng(b: Buffer): string[] {
       else {
         const w = b.readUInt32BE(at + 8), h = b.readUInt32BE(at + 12);
         if (w < 1 || h < 1 || w > LIMITS.maxWidth || h > LIMITS.maxHeight) out.push(`is ${w}x${h} pixels (max ${LIMITS.maxWidth}x${LIMITS.maxHeight})`);
+        header = { w, h, depth: b[at + 16]!, colour: b[at + 17]!, interlace: b[at + 20]! };
       }
       first = false;
     }
-    if (type === 'IDAT') sawIdat = true;
+    if (type === 'IDAT') idat.push(b.subarray(at + 8, at + 8 + len));
     at += 12 + len;
     if (type === 'IEND') { ended = true; break; }
   }
-  if (!sawIdat) out.push('has no image data (IDAT)');
   if (!ended) out.push('has no IEND chunk');
+  if (!idat.length) return [...out, 'has no image data (IDAT)'];
+  if (header && header.interlace === 0) {
+    // channels per colour type: grey 1, RGB 3, palette 1, grey+alpha 2, RGBA 4; each row starts with a filter byte
+    const channels = ({ 0: 1, 2: 3, 3: 1, 4: 2, 6: 4 } as Record<number, number>)[header.colour];
+    if (!channels) out.push(`has an unknown colour type ${header.colour}`);
+    else {
+      const expected = header.h * (1 + Math.ceil((header.w * channels * header.depth) / 8));
+      try {
+        const raw = inflateSync(Buffer.concat(idat));
+        if (raw.length !== expected) out.push(`image data inflates to ${raw.length} bytes, header describes ${expected}`);
+      } catch (e) {
+        out.push(`image data does not inflate (${(e as Error).message})`);
+      }
+    }
+  }
   return out;
 }
 
