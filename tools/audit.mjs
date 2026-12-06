@@ -30,7 +30,7 @@ const CHECKED_BY_HAND = new Set([
   'https://www.aa.com.tr/en/russia-ukraine-war/zaporizhzhia-nuclear-plant-reconnected-to-power-grid-after-localized-ceasefire-iaea/4148847', // 05 Dec 2026: reconnected 1822GMT
   'https://www.arabnews.com/middle-east/irans-guards-say-five-tankers-catch-fire-in-hormuz-strait-3015317', // Dec 5, 2026 12:47 (AFP)
   'https://www.geo.tv/latest/694021-irans-guards-say-five-oil-tankers-explode-catch-fire-near-strait-of-hormuz', // Dec 06 PKT, Reuters: Sat statement + UKMTO
-  'https://t.me/cherkaskaODA/26536', // post time 2026-12-05T07:28:46+00:00, Kaniv dam traffic halted
+  'https://t.me/cherkaskaODA/26536', // embed view <time datetime="2026-12-05T07:28:46+00:00"> (UTC): traffic over the dam halted
   'https://finance.yahoo.com/markets/crypto/articles/bitcoin-briefly-falls-below-41-181600450.html', // 5 Dec ~18:16 UTC: $40,906.74 early Sat
   'https://www.al-monitor.com/originals/2026/12/australian-south-african-nationals-among-eight-killed-pakistans-barricks-gold', // 5 Dec, Reuters: 8 killed
   'https://elnacional.com.do/mundo/caravana-machado-agredida-grupos-chavistas-via-peregrinacion_588042.html', // 5 Dec 12:51, EFE
@@ -49,7 +49,6 @@ const CHECKED_BY_HAND = new Set([
   'https://www.arabnews.com/middle-east/hezbollah-vows-open-ended-protests-as-beirut-unrest-enters-5th-day-3015335', // Dec 5, 2026 16:37
   'https://www.arabnews.com/middle-east/heavy-rains-flood-12-gaza-displacement-camps-leaving-over-4000-palestinians-exposed-to-winter-storms-3015351', // Dec 5, 2026 19:22
   'https://www.arabnews.com/middle-east/irans-military-blames-friendly-fire-for-us-f-16-crash-mehr-retracts-claim-iran-downed-jet-3015288', // Dec 5, 2026 02:20 (Reuters)
-  'https://unn.ua/en/news/up-to-3-groups-how-electricity-will-be-cut-off-on-saturday', // Dec 4 2026 18:29: Ukrenergo schedule for Sat 5 Dec
   'https://www.legit.ng/nigeria/1745069-30-killed-1000-houses-burnt-fresh-plateau-state-attack/', // 5 Dec 2026 6:59 PM
   'https://www.garoweonline.com/en/news/somalia/chaos-in-parliament-as-villa-somalia-pushes-election-law', // 5 Dec 2026 16:25: joint sitting Sat
   'https://horseedmedia.net/somalia-parliament-descends-into-chaos-as-hot-tea-incident-disrupts-debate-on-electoral-law-amendments/428400/', // 5 December 2026
@@ -65,7 +64,6 @@ const CHECKED_BY_HAND = new Set([
 const dated = (u) => /2026\/12\/0?5\b|20261205|2026\/1205\/|2026-12-05|05-december-2026|12\/5\/|05\/12\/2026|dec\/5\/|2026\/dec\/05|2026120500/.test(u);
 
 const fail = [...errors];
-const warn = [];
 const items = [
   ...r.day.stories.map((s) => ['story #' + s.n, s]),
   ...r.day.also.map((s, i) => ['also #' + (r.day.stories.length + 1 + i), s]),
@@ -87,7 +85,6 @@ if (r.collisions.length) fail.push(...r.collisions.map((c) => 'collision: ' + c)
 
 console.log(`stories ${r.day.stories.length} + also ${r.day.also.length} = ${r.day.stories.length + r.day.also.length}; pins ${r.day.stories.filter((s) => s.lat !== undefined).length}`);
 console.log(r.shrunk.length ? `shrunk below preferred size (${r.shrunk.length}): ${r.shrunk.join(' | ')}` : 'shrunk: none');
-for (const w of warn) console.log('WARN ' + w);
 for (const f of fail) console.log('FAIL ' + f);
 console.log(fail.length ? `audit: ${fail.length} failure(s)` : 'audit: ok');
 process.exit(fail.length ? 1 : 0);
