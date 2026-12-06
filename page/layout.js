@@ -54,15 +54,27 @@
     INK.pill(String(h).padStart(2, '0'), x - 9, axY - 5.5, 11, { size: 7.5, weight: 800, color: '#fff', bg: C.navy, pad: 3, r: 2, id: 'tick' + h });
   }
   // labels alternate above and below the axis; each one is placed where it does not collide with its row-mates
+  // each label goes in the row (above or below the axis) where it needs the smallest shift from its own time, and
+  // never past the axis ends; a label that cannot be placed is logged as an overflow
   const rows = [[], []];
-  D.timeline.forEach((e, i) => {
+  const events = [...D.timeline].sort((a, b) => a.t.localeCompare(b.t));
+  const fit = (row, want, w) => {
+    let lx = want;
+    for (let pass = 0; pass < 4; pass++) {
+      for (const r of rows[row]) if (lx < r.x1 + 6 && lx + w > r.x0 - 6) lx = r.x1 + 6;
+    }
+    return lx + w <= W - M ? lx : null;
+  };
+  events.forEach((e, i) => {
     const x = tX(e.t);
     ctx.fillStyle = C.red; ctx.beginPath(); ctx.arc(x, axY, 4, 0, 7); ctx.fill();
-    const row = i % 2;
     const text = `${e.t} ${e.label}`;
     const w = INK.width(text, 10, { weight: 600 }) + 2;
-    let lx = Math.min(Math.max(x - w / 2, ax0 - 10), ax1 - w + 8);
-    for (const r of rows[row]) if (lx < r.x1 + 6 && lx + w > r.x0 - 6) lx = r.x1 + 6;
+    const want = Math.min(Math.max(x - w / 2, M + 84), W - M - w);
+    const opts = [0, 1].map((r) => ({ r, lx: fit(r, want, w) })).filter((o) => o.lx !== null);
+    if (!opts.length) { window.OVERFLOW.push(`timeline label ${text} has no room`); return; }
+    opts.sort((a, b) => Math.abs(a.lx - want) - Math.abs(b.lx - want) || (a.r === i % 2 ? -1 : 1));
+    const { r: row, lx } = opts[0];
     rows[row].push({ x0: lx, x1: lx + w });
     const ly = row === 0 ? tlY + 3 : tlY + 28;
     ctx.strokeStyle = C.red; ctx.lineWidth = 0.8;

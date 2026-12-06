@@ -139,6 +139,8 @@ const INK = {
     const B = window.BOXES;
     const hit = (a, b) => a.x < b.x + b.w - 0.5 && b.x < a.x + a.w - 0.5 && a.y < b.y + b.h - 0.5 && b.y < a.y + a.h - 0.5;
     const out = [];
+    const cv = INK.ctx.canvas;
+    for (const b of B) if (b.x < -0.5 || b.y < -0.5 || b.x + b.w > cv.width + 0.5 || b.y + b.h > cv.height + 0.5) out.push(`${b.kind} "${b.what}" runs off the page`);
     for (let i = 0; i < B.length; i++) {
       for (let j = i + 1; j < B.length; j++) {
         const a = B[i], b = B[j];

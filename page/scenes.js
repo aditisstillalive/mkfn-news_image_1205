@@ -275,7 +275,6 @@ window.SCENES = {
     const base = b.y + b.h - 6;
     ctx.fillStyle = '#3b3e45'; ctx.fillRect(b.x, base - 26, b.w, 26);
     for (let i = 0; i < b.w / 8; i++) for (let j = 0; j < 2; j++) { if ((i + j) % 2) continue; ctx.fillStyle = '#fff'; ctx.fillRect(b.x + i * 8, base - 34 + j * 4, 8, 4); }
-    ctx.fillStyle = '#111'; ctx.fillRect(b.x, base - 34, 0, 0);
     // the car, side view
     const x = b.x + 40, y = base - 8;
     ctx.fillStyle = '#1e3a8a';
@@ -284,6 +283,5 @@ window.SCENES = {
     ctx.fillStyle = '#d4202c'; ctx.fillRect(x + 2, y - 16, 4, 10); ctx.fillRect(x - 2, y - 16, 14, 3);
     ctx.fillStyle = '#ffcc00'; ctx.fillRect(x + 48, y - 15, 9, 4);
     ctx.fillStyle = '#111'; [x + 18, x + 86].forEach((wx) => { ctx.beginPath(); ctx.arc(wx, y + 1, 7, 0, 7); ctx.fill(); });
-    ctx.fillStyle = '#ffcc00'; ctx.font = INK.font(14, { weight: 800 });
   },
 };

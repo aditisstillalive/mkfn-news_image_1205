@@ -12,7 +12,7 @@ A 1024×1024 front page of **Saturday 5 December 2026 (UTC day)**, researched on
 
 - **Date first**: a huge date masthead, the UTC window covered, and a UTC timeline of the day's timed events.
 - **The day in numbers**: six figures, each traced to its source.
-- **40 numbered stories**: 3 illustrated heroes, 10 illustrated cards and 27 one-line items, tagged by region, with a count per region.
+- **38 numbered stories**: 3 illustrated heroes, 10 illustrated cards and 25 one-line items, tagged by region, with a count per region.
 - **Sourcing on every item**: named outlets, plus a confidence badge (CONFIRMED = 2+ outlets, OFFICIAL, REPORTED = 1 outlet). Events from late on 4 Dec that were first reported on the 5th say "reported Sat".
 - **Where it happened**: a hand-typed world map with numbered pins. A story with no location gets no pin.
 - **DATE CHECK**: well-known stories left out because they happened before 5 Dec.
@@ -30,7 +30,7 @@ Everything is drawn by this repository's own Canvas 2D code. No image is downloa
 | `page/geo.js` | A coarse world coastline, typed by hand, for the locator map |
 | `page/layout.js` | The page: masthead, timeline, numbers, region tabs, cards, map, also-list, date check, legend |
 | `tools/render.sh` | Renders `page/` through the local judge-check (headless Chromium, no network) to `entry.png`, plus a 300 px preview |
-| `tools/audit.mjs` | Fails on any cut text, text under a pill or tag, src/url mismatch, or CONFIRMED item with fewer than 2 outlets |
+| `tools/audit.mjs` | Fails on any cut text, text off the page or under a pill or tag, src/url mismatch, CONFIRMED item with fewer than 2 outlets, non-https URL, or URL with no 5 Dec date that is not in its hand-checked list |
 | `main.ts` | The entry program: checks `entry.png` like the gate (signature, chunk CRCs, IHDR size, IEND) and writes it to `/output` |
 
 ```sh
